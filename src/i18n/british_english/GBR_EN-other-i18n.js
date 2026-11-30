@@ -48,9 +48,9 @@ export const other = {
   Quadratic scaling past $1aX$GAL$$ (Distant) $ \
   Exponential scaling past $2aX$GAL$$ (Remote)`,
   // We just assume $1aX is greater than 1, because it is annoying otherwise.
-  adGalaxyClassic_requiresNDim: `requires $1aX $2aX Dimensions`,
+  adGalaxyClassic_requiresNDim: `Requires: $1aX $2aX Dimensions`,
   adDimboostClassic_dimboost: `Dimension Boost ($1aX):`,
-  adDimboostClassic_dbCost: `requires $1aX $2aX Dimensions`,
+  adDimboostClassic_dbCost: `Requires: $1aX $2aX Dimensions`,
   adRowModern_nthAD: "$1aX Antimatter Dimension",
   adRowModern_ADcost: "Cost: $1aX AM $ Cost: $1aX $2aX AD",
   adRowModern_ADcostNoPrefix: "$1aX AM $ $1aX $2aX AD",
@@ -75,7 +75,7 @@ export const other = {
   adGalaxyModern_moreExpensiveTypes: `Increased Galaxy cost scaling: $ \
   Quadratic scaling past $1aX$GAL$$ (Distant) $ \
   Exponential scaling past $2aX$GAL$$ (Remote)`,
-  adGalaxyModern_requiresNDim: `requires $1aX $2aX Antimatter D`,
+  adGalaxyModern_requiresNDim: `Requires: $1aX $2aX Antimatter D`,
   adDimboostModern_dimboost: `Dimension Boost ($1aX):`,
   adDimboostModern_dbCost: `Requires: $1aX $2aX Antimatter D`,
   // TODO: Continue from src/components/tabs/antimatter-dimensions/TickspeedRow.vue

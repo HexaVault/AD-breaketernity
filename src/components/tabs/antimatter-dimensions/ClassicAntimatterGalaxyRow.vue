@@ -86,7 +86,7 @@ export default {
       };
     },
     reqText() {
-      return i18n("other", "adGalaxyClassic_requiresNDim", [formatInt(this.requirement.amount), this.dimName()]);
+      return i18n("other", "adGalaxyClassic_requiresNDim", [formatInt(this.requirement.amount), this.dimName]);
     }
   },
   methods: {

@@ -47,10 +47,10 @@ export default {
       };
     },
     baseText() {
-      return i18n("other", "adDimboostClassic_dimboost", [this.boostCountText()]);
+      return i18n("other", "adDimboostClassic_dimboost", [this.boostCountText]);
     },
     reqText() {
-      return i18n("other", "adDimboostClassic_dbCost", [formatInt(this.requirement.amount), this.dimName()]);
+      return i18n("other", "adDimboostClassic_dbCost", [formatInt(this.requirement.amount), this.dimName]);
     }
   },
   methods: {
