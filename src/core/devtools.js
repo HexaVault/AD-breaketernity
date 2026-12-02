@@ -215,6 +215,36 @@ dev.fixSave = function() {
   GameStorage.save();
 };
 
+dev.attemptFixAndForceSave = function(data) {
+  const atmptFix = GameSaveSerializer.deserialize(data);
+  if (atmptFix.version >= 83) {
+    const fixGlyph = glyph => {
+      glyph.level = new Decimal(glyph.level);
+      glyph.strength = new Decimal(glyph.strength);
+      // eslint-disable-next-line consistent-return
+      return glyph;
+    };
+    atmptFix.celestials.teresa.bestAMSet = atmptFix.celestials.teresa.bestAMSet.map(n => fixGlyph(n));
+    atmptFix.celestials.v.runGlyphs = atmptFix.celestials.v.runGlyphs.map(n => n.map(g => fixGlyph(g)));
+    atmptFix.reality.glyphs.active = atmptFix.reality.glyphs.active.map(n => fixGlyph(n));
+    atmptFix.reality.glyphs.inventory = atmptFix.reality.glyphs.inventory.map(n => fixGlyph(n));
+    for (let i = 0; i < 7; i++) {
+      atmptFix.reality.glyphs.sets[i].glyphs = atmptFix.reality.glyphs.sets[i].glyphs.map(n => fixGlyph(n));
+    }
+    atmptFix.records.bestReality.RMSet = atmptFix.records.bestReality.RMSet?.map(n => fixGlyph(n));
+    atmptFix.records.bestReality.RMminSet = atmptFix.records.bestReality.RMminSet?.map(n => fixGlyph(n));
+    atmptFix.records.bestReality.glyphLevelSet = atmptFix.records.bestReality.glyphLevelSet?.map(n => fixGlyph(n));
+    atmptFix.records.bestReality.imCapSet = atmptFix.records.bestReality.imCapSet?.map(n => fixGlyph(n));
+    atmptFix.records.bestReality.laitelaSet = atmptFix.records.bestReality.laitelaSet?.map(n => fixGlyph(n));
+    atmptFix.records.bestReality.speedSet = atmptFix.records.bestReality.speedSet?.map(n => fixGlyph(n));
+  }
+  for (const item in atmptFix.reality.glyphs.filter.types) {
+    atmptFix.reality.glyphs.filter.types[item].rarity = new Decimal(atmptFix.reality.glyphs.filter.types[item].rarity);
+  }
+  player = nanFuckIteration(atmptFix, Player.defaultStart);
+  GameStorage.save();
+};
+
 dev.beTests.prepare = function() {
   dev.beTests.speed();
   GameStorage.import("blob");
