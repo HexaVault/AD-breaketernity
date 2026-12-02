@@ -154,7 +154,7 @@ dev.beTests.speed = function() {
 
 dev.beTests.consecutiveInfinities = function(amnt) {
   player.infinityPoints = player.infinityPoints.add(Currency.infinityPoints.gain.times(amnt));
-  player.infinities = player.infinities.add(gainedInfinities().round());
+  player.infinities = player.infinities.add(gainedInfinities().round().times(amnt));
 };
 
 dev.beTests.completeChalleges = {};
