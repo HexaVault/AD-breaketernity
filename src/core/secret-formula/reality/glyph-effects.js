@@ -347,7 +347,7 @@ export const glyphEffects = {
     softcap: (value, effects) => {
       let val = value;
       if (effects.length > 2) val = value.times(6).div(effects.length + 4);
-      return val.gt(0.1) ? val.sub(0.1).div(0.5).add(0.1) : val;
+      return val.gt(0.1) ? val.sub(0.1).div(5).add(0.1) : val;
     },
     enabledInDoomed: true,
     effectCol: "replication"

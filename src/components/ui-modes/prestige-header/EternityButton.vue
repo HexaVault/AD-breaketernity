@@ -92,7 +92,7 @@ export default {
       if (this.colorGainedTachyons.eq(0)) {
         // In this case, make it always red or green.
         // (Is it possible to gain 0 tachyons? Probably somehow it is.)
-        ratio = this.colorGainedTachyons.eq(0) ? 0 : Infinity;
+        ratio = new Decimal(this.colorGainedTachyons.eq(0) ? 0 : Infinity);
       } else {
         ratio = this.colorGainedTachyons.div(this.currentTachyons.div(tachyonGainMultiplier()));
       }

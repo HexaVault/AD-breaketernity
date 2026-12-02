@@ -51,7 +51,7 @@ export default {
     sliderProps(negative) {
       return {
         min: 0,
-        max: negative ? this.maxNegativeBlackHole : 990,
+        max: negative ? this.maxNegativeBlackHole : 1000,
         interval: 1,
         width: "55rem",
         tooltip: false

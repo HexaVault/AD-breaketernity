@@ -64,9 +64,9 @@ export default {
     costScalingText() {
       switch (this.type) {
         case GALAXY_TYPE.DISTANT:
-          return i18n("other", "adGalaxyClassic_moreExpensive", [this.distantStart]);
+          return i18n("other", "adGalaxyClassic_moreExpensive", [[formatInt, this.distantStart]]);
         case GALAXY_TYPE.REMOTE: {
-          const str = i18n("other", "adGalaxyClassic_moreExpensiveTypes", [this.distantStart, this.remoteStart], true);
+          const str = i18n("other", "adGalaxyClassic_moreExpensiveTypes", [[formatInt, this.distantStart], [formatInt, this.remoteStart]], true);
           const scalings = [
             { text: str[1], amount: this.distantStart },
             { text: str[2], amount: this.remoteStart }

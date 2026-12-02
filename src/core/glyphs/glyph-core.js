@@ -525,10 +525,10 @@ export const Glyphs = {
     this.sort((a, b) => Decimal.compare(b.level, a.level));
   },
   sortByPower() {
-    this.sort((a, b) => Decimal.compare(b.level.mul(b.strength), ab.level.mul(a.strength)));
+    this.sort((a, b) => Decimal.compare(b.level.mul(b.strength), a.level.mul(a.strength)));
   },
   sortByScore() {
-    this.sort((a, b) => Decimal.compare(AutoGlyphProcessor.filterValue(a), AutoGlyphProcessor.filterValue(b)));
+    this.sort((a, b) => Decimal.compare(AutoGlyphProcessor.filterValue(b), AutoGlyphProcessor.filterValue(a)));
   },
   sortByEffect() {
   // Yes the naming of this function makes 0 sense but imma leave it, since it works (hopefully)
