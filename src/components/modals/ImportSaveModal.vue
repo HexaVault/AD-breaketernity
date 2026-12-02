@@ -28,7 +28,8 @@ export default {
       return rawString.length > 300 ? `${rawString.slice(0, 297)}...` : rawString;
     },
     player() {
-      return this.saveCheckString === "" ? GameSaveSerializer.deserialize(this.input) : undefined;
+      // eslint-disable-next-line no-negated-condition
+      return this.saveCheckString[0] !== "T" ? GameSaveSerializer.deserialize(this.input) : undefined;
     },
     progress() {
       return PlayerProgress.of(this.player);
