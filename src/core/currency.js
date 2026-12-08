@@ -438,8 +438,8 @@ Currency.imaginaryMachines = new class extends DecimalCurrency {
   }
 
   get projCapBase() {
-    return (Decimal.pow(Decimal.clampMin(Currency.realityMachines.gain.max(1).log10().sub(1000), 0), 2))
-      .times((Decimal.pow(Decimal.clampMin(Currency.realityMachines.gain.max(1).log10().sub(100000), 1), 0.2)));
+    return (Decimal.pow(Decimal.clampMin(Currency.realityMachines.uncappedGain.max(1).log10().sub(1000), 0), 2))
+      .times((Decimal.pow(Decimal.clampMin(Currency.realityMachines.uncappedGain.max(1).log10().sub(100000), 1), 0.2)));
   }
 
   get projCap() {

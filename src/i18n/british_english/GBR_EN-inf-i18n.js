@@ -13,7 +13,7 @@ export const inf = {
   iU14: "Decrease the number of Dimensions needed for Dimension Boosts and Antimatter Galaxies by $1aX",
   iU14c: "Decrease Dimension Boost requirement based on Teresa level",
   iU21: "Increase the multiplier for buying $1aX Antimatter Dimensions",
-  iU21c: "The multiplier for buyinf $1aX Antimatter Dimensions gains a power effect based on Teresa level",
+  iU21c: "The multiplier for buying $1aX Antimatter Dimensions gains a power effect based on Teresa level",
   iU22: "2nd and 7th Antimatter Dimensions gain a multiplier based on Infinities",
   iU22c: "2nd and 7th Antimatter Dimensions gain a power effect based on Infinities and Teresa level",
   iU23: "4th and 5th Antimatter Dimensions gain a multiplier based on Infinities",

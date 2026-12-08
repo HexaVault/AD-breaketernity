@@ -151,8 +151,10 @@ export const GameStorage = {
       return;
     }
     const newPlayer = GameSaveSerializer.deserialize(saveData);
+    console.log(newPlayer)
     // Change this boolean from false to true to remove the ability to attempt save repairal
-    if ((this.checkPlayerObject(newPlayer)[0] !== "T") || this.checkPlayerObject(newPlayer)[0] !== "" && false) {
+    if (this.checkPlayerObject(newPlayer) !== "" && (this.checkPlayerObject(newPlayer)[0] !== "T" || false)) {
+      console.log(this.checkPlayerObject(newPlayer));
       Modal.message.show(i18n("modal", "cantLoadSave"));
       return;
     }
