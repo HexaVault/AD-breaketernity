@@ -228,6 +228,8 @@ export const GameStorage = {
             if (thisNaN) invalidProps.push(`${path}.${key}`);
             break;
         }
+        // eslint-disable-next-line capitalized-comments
+        // if (thisNaN) console.log(obj[key])
       }
       return hasNaN;
     }
@@ -236,6 +238,7 @@ export const GameStorage = {
     // TODO: Check if it can be fixed by dev tools. If it can, ignore it.
     if (invalidProps.length === 0) return "";
     // This string starts with a T, which allows us to test if this error pops up. If it does, we can attempt save repairal.
+    console.log(invalidProps);
     return `There's ${quantify("broken player property", invalidProps.length)} found. Attempting to import will forcibly attempt save repairal.`;
   },
 

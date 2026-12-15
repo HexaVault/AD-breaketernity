@@ -211,8 +211,8 @@ export function addRealityTime(trueTime, time, realTime, rm, level, realities, a
   const shards = Currency.relicShards.gain;
   player.records.recentRealities.pop();
   const lastrun = player.records.recentRealities[0];
-  const deltarm = rm.div(lastrun[3]);
-  const deltareal = realities.div(lastrun[4]);
+  const deltarm = rm.div(Decimal.max(1, lastrun[3]));
+  const deltareal = realities.div(Decimal.max(1, lastrun[4]));
   player.records.recentRealities.unshift([trueTime, time, realTime, rm.times(ampFactor),
     realities, deltarm, deltareal, reality, level, shards.mul(ampFactor), projIM]);
 }
