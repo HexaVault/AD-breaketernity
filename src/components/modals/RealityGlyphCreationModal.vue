@@ -21,7 +21,7 @@ export default {
       return i18n("modal", "realityGlyphCreationModalTitle");
     },
     creationMessage() {
-      return i18n("modal", "realityGlyphCreationModalInfo", [formatInt(realityGlyphLevel), formatPercents(1)]);
+      return i18n("modal", "realityGlyphCreationModalInfo", [formatInt(this.realityGlyphLevel), formatPercents(1)]);
     },
     buttonLabel() {
       if (this.isDoomed) return i18n("modal", "realityGlyphCreationModalCantMakeDoomed");

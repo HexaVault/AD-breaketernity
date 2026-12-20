@@ -826,7 +826,7 @@ function applyAutoprestige(diff) {
 
 function updateImaginaryMachines(diff) {
   // Use iMCap to store the base cap; applying multipliers separately avoids some design issues the 3xTP upgrade has
-  if (Currency.realityMachines.gain.gte(Currency.realityMachines.baseHardcap)) {
+  if (Currency.realityMachines.uncappedGain.gte(Currency.realityMachines.baseHardcap)) {
     if (Currency.imaginaryMachines.projCapBase.gt(player.reality.iMCap)) {
       player.records.bestReality.iMCapSet = Glyphs.copyForRecords(Glyphs.active.filter(g => g !== null));
       player.reality.iMCap = Currency.imaginaryMachines.projCapBase;

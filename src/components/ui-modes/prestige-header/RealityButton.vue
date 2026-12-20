@@ -93,8 +93,7 @@ export default {
       this.projectedRM = Currency.realityMachines.gain.times(multiplier)
         .clampMax(Currency.realityMachines.hardcap);
       this.newIMCap = Currency.imaginaryMachines.projCap;
-      this.machinesGained = this.projectedRM.clampMax(Currency.realityMachines.hardcap
-        .sub(Currency.realityMachines.gain));
+      this.machinesGained = Currency.realityMachines.gain.sub(Currency.realityMachines.value);
       this.realityTime.copyFrom(Time.thisRealityRealTime.totalMinutes);
       this.glyphLevel.copyFrom(gainedGlyphLevel());
       this.nextGlyphPercent = this.percentToNextGlyphLevelText();
