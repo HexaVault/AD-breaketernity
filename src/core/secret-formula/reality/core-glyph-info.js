@@ -360,7 +360,7 @@ export const glyphTypes = {
     effects: () => GlyphEffects.all.filter(e => complexIncludes(e.glyphTypes, "time")),
     effectIDs: ["timepow", "timespeed", "timeetermult", "timeEP"],
     excessEffects: () => [
-      [Ra.unlocks.allGamespeedGlyphs.canBeApplied, "timespeed"]
+      [Ra.unlocks.allGamespeedGlyphs.canBeApplied, "timeshardpow"]
     ],
     adjective: { high: "Temporal", mid: "Chronal", low: "Transient" },
     noun: "Time",

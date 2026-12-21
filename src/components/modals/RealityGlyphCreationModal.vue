@@ -44,6 +44,7 @@ export default {
         .map(cfg => [realityGlyphEffectLevelThresholds[cfg.intID - minRealityEffectIndex], cfg.id]);
     },
     createRealityGlyph() {
+      if (this.isDoomed || this.realityGlyphLevel.lte(0)) return;
       if (GameCache.glyphInventorySpace.value === 0) {
         Modal.message.show(i18n("modal", "noSpaceForGlyphs"),
           { closeEvent: GAME_EVENT.GLYPHS_CHANGED });
@@ -85,7 +86,8 @@ export default {
         </div>
       </div>
       <PrimaryButton
-        :enabled="!isDoomed && realityGlyphLevel.neq(0)"
+        :enabled="!isDoomed && realityGlyphLevel.gte(0)"
+        @click="createRealityGlyph"
       >
         {{ buttonLabel }}
       </PrimaryButton>

@@ -36,7 +36,7 @@ class GlyphType {
     // TODO: Extract glyph set name stuff out of GlyphSetName.vue
     this.adjective = config.adjective;
     this.noun = config.noun;
-    this.isBasic = config.isBasic;
+    this.isBasic = config.isBasic ?? false;
     this.regularGlyphSymbol = config.regularGlyphSymbol;
     this.cancerGlyphSymbol = config.cancerGlyphSymbol;
     this.overrides = {

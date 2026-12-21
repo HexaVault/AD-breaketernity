@@ -264,8 +264,8 @@ export const GlyphGenerator = {
 
   // Populate a list of reality glyph effects based on level
   generateRealityEffects(level) {
-    const numberOfEffects = realityGlyphEffectLevelThresholds.filter(lv => level.gte(lv)).length;
-    const sortedRealityEffects = GlyphInfo.reality.effects()
+    const numberOfEffects = realityGlyphEffectLevelThresholds.filter(lv => Decimal.gte(level, lv)).length;
+    const sortedRealityEffects = GlyphInfo.reality.effects
       .sort((a, b) => a.intID - b.intID)
       .map(eff => eff.id);
     return sortedRealityEffects.slice(0, numberOfEffects);
